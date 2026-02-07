@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Our Village</title>
+    <title>Chak No 58/15 L - Village Portal</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,16 +11,20 @@
         <nav class="navbar">
             <div class="container">
                 <div class="logo">
-                    <h1>🏘️ Village Name</h1>
+                    <h1>🏘️ Chak No 58/15 L</h1>
                 </div>
                 <ul class="nav-menu">
                     <li><a href="index.html" class="active">Home</a></li>
                     <li><a href="about.html">About</a></li>
-                    <li><a href="services.html">Services</a></li>
-                    <li><a href="events.html">Events</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="activities.html">Village Activities</a></li>
+                    <li><a href="news.html">News & Updates</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="admin.html">Admin Panel</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
+                <div class="user-actions">
+                    <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+                </div>
                 <div class="hamburger">
                     <span></span>
                     <span></span>
@@ -32,9 +36,12 @@
 
     <section class="hero">
         <div class="hero-content">
-            <h2>Welcome to Our Village</h2>
-            <p>A thriving community where tradition meets progress</p>
-            <button class="cta-button">Explore Our Community</button>
+            <h2>Welcome to Chak No 58/15 L</h2>
+            <p>Digital Village Portal - Stay Connected with Your Community</p>
+            <div class="hero-buttons">
+                <button class="cta-button" onclick="window.location.href='register.html'">Register Now</button>
+                <button class="cta-button-outline" onclick="window.location.href='news.html'">Latest News</button>
+            </div>
         </div>
     </section>
 
@@ -42,25 +49,25 @@
         <div class="container">
             <h2>Quick Access</h2>
             <div class="links-grid">
-                <div class="link-card">
-                    <span class="icon">📋</span>
-                    <h3>Village Council</h3>
-                    <p>Meet our leadership team</p>
+                <div class="link-card" onclick="window.location.href='activities.html'">
+                    <span class="icon">🌾</span>
+                    <h3>Village Activities</h3>
+                    <p>Agricultural & community programs</p>
                 </div>
-                <div class="link-card">
-                    <span class="icon">📅</span>
-                    <h3>Events Calendar</h3>
-                    <p>Upcoming village activities</p>
+                <div class="link-card" onclick="window.location.href='news.html'">
+                    <span class="icon">📰</span>
+                    <h3>News & Updates</h3>
+                    <p>Latest village announcements</p>
                 </div>
-                <div class="link-card">
-                    <span class="icon">📢</span>
-                    <h3>Announcements</h3>
-                    <p>Latest village news</p>
+                <div class="link-card" onclick="window.location.href='register.html'">
+                    <span class="icon">👥</span>
+                    <h3>Resident Registration</h3>
+                    <p>Join our digital community</p>
                 </div>
-                <div class="link-card">
-                    <span class="icon">🏥</span>
-                    <h3>Emergency Services</h3>
-                    <p>Important contacts</p>
+                <div class="link-card" onclick="window.location.href='contact.html'">
+                    <span class="icon">📞</span>
+                    <h3>Emergency Contacts</h3>
+                    <p>Important phone numbers</p>
                 </div>
             </div>
         </div>
@@ -68,23 +75,29 @@
 
     <section class="announcements">
         <div class="container">
-            <h2>Latest News & Announcements</h2>
-            <div class="announcement-list">
+            <h2>Latest Village Updates</h2>
+            <div id="newsContainer" class="announcement-list">
+                <div class="announcement-item">
+                    <div class="date">Feb 7, 2026</div>
+                    <div class="author">By: Village Admin</div>
+                    <h3>Welcome to Chak No 58/15 L Digital Portal</h3>
+                    <p>Our village is now online! Register yourself to stay updated with all village activities, news, and announcements.</p>
+                </div>
                 <div class="announcement-item">
                     <div class="date">Feb 5, 2026</div>
-                    <h3>Village Development Meeting</h3>
-                    <p>Community meeting scheduled for February 15th at the village hall. All residents are encouraged to attend.</p>
+                    <div class="author">By: Agricultural Officer</div>
+                    <h3>Wheat Harvesting Season Update</h3>
+                    <p>Wheat harvesting will begin next week. All farmers are requested to coordinate with the agricultural department.</p>
                 </div>
                 <div class="announcement-item">
                     <div class="date">Feb 1, 2026</div>
-                    <h3>Water Supply Improvement Project</h3>
-                    <p>New water pipeline installation will begin next month. Temporary disruptions may occur.</p>
+                    <div class="author">By: Water Committee</div>
+                    <h3>Water Canal Maintenance Schedule</h3>
+                    <p>Canal cleaning scheduled for February 10-12. Please plan your irrigation accordingly.</p>
                 </div>
-                <div class="announcement-item">
-                    <div class="date">Jan 28, 2026</div>
-                    <h3>Cultural Festival Planning</h3>
-                    <p>Volunteers needed for our annual spring festival. Contact the village office to participate.</p>
-                </div>
+            </div>
+            <div class="view-all-btn">
+                <button onclick="window.location.href='news.html'">View All News →</button>
             </div>
         </div>
     </section>
@@ -93,20 +106,20 @@
         <div class="container">
             <div class="stats-grid">
                 <div class="stat-item">
-                    <h3>2,500+</h3>
-                    <p>Residents</p>
+                    <h3 id="totalResidents">350+</h3>
+                    <p>Registered Residents</p>
                 </div>
                 <div class="stat-item">
-                    <h3>500+</h3>
+                    <h3 id="totalHouseholds">80+</h3>
                     <p>Households</p>
                 </div>
                 <div class="stat-item">
-                    <h3>50+</h3>
-                    <p>Years of History</p>
+                    <h3 id="totalActivities">25+</h3>
+                    <p>Active Programs</p>
                 </div>
                 <div class="stat-item">
-                    <h3>15+</h3>
-                    <p>Community Programs</p>
+                    <h3 id="totalNews">48+</h3>
+                    <p>News Updates</p>
                 </div>
             </div>
         </div>
@@ -116,29 +129,29 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>Contact Us</h3>
-                    <p>📍 Village Office Address</p>
-                    <p>📞 +91 XXX XXX XXXX</p>
-                    <p>✉️ info@village.com</p>
+                    <h3>Contact Information</h3>
+                    <p>📍 Chak No 58/15 L, Pakistan</p>
+                    <p>📞 Village Office: +92-XXX-XXXXXXX</p>
+                    <p>✉️ contact@chak5815l.com</p>
                 </div>
                 <div class="footer-section">
                     <h3>Quick Links</h3>
                     <ul>
-                        <li><a href="#">Village Council</a></li>
-                        <li><a href="#">Forms & Documents</a></li>
-                        <li><a href="#">FAQs</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="admin.html">Admin Login</a></li>
+                        <li><a href="activities.html">Activities</a></li>
+                        <li><a href="news.html">News</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h3>Office Hours</h3>
-                    <p>Monday - Friday: 9 AM - 5 PM</p>
-                    <p>Saturday: 9 AM - 1 PM</p>
+                    <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+                    <p>Saturday: 9:00 AM - 1:00 PM</p>
                     <p>Sunday: Closed</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Village Name. All rights reserved.</p>
+                <p>&copy; 2026 Chak No 58/15 L. All rights reserved.</p>
             </div>
         </div>
     </footer>
